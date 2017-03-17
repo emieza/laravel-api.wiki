@@ -94,7 +94,7 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 |-
 | preus
 | Array JSON [ ]
-| Registres de dades { "any":int, "semestre": int, preu: float }
+| Registres de dades { "any":int, "semestre": int, "preu": float }
 |-
 | missatge
 | string
