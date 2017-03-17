@@ -1,24 +1,72 @@
 Documentació de la API
 
+La API ens permet cercar uns índex dels preus del pisos de Barcelona, éssent 100 l'index del preu mig de tota la ciutat.
+
+La primera crida ens permet accedir a les dades per barris:
+
 {| class="wikitable"
 !colspan="3"|Request
 |-
-!colspan="3"|GET /api/nvots/{tema_id}
+!colspan="3"|GET /api/barri/{cadena_de_cerca}
 |-
 !Param
 !Values
 !Description
 |-
-| tema_id
-| integer
-| ID del tema del que volem saber el nº de vots que té
+| cadena_de_cerca
+| string
+| Cadena de caràcters per la que buscar en els noms dels barris.
 |}
 
 Aquesta response retorna les dades en format '''JSON''', però podria tenir altres formats (XML, plain text):
 {| class="wikitable"
 !colspan="3"|Response : JSON
 |-
-!colspan="3"|GET /api/nvots/{tema_id}
+!colspan="3"|GET /api/barri/{cadena_de_cerca}
+|-
+!Param
+!Values
+!Description
+|-
+|
+| Array JSON [ ]
+| Registres de dades:<br>
+{<br>
+"barri": string,<br>
+"districte": int,<br>
+"any": int,<br>
+"semestre": enum(1,2),<br>
+"preu": float<br>
+}
+|}
+
+Per exemple, per buscar les dades del barri de la Barceloneta, podriem cercar pel string "barcelon":
+ $ curl localhost:8000/api/barri/barcelon
+ [{"barri":"3. la Barceloneta","districte":"1","any":"2012","semestre":"1","preu":"118,6"},{"barri":"3. la Barceloneta","districte":"1","any":"2011","semestre":"2","preu":"118,2"},{"barri":"3. la Barceloneta","districte":"1","any":"2011","semestre":"1","preu":"118,5"},{"barri":"3. la Barceloneta","districte":"1","any":"2010","semestre":"2","preu":"119,7"},{"barri":"3. la Barceloneta","districte":"1","any":"2010","semestre":"1","preu":"115,5"},{"barri":"3. la Barceloneta","districte":"1","any":"2009","semestre":"2","preu":"113,9"},{"barri":"3. la Barceloneta","districte":"1","any":"2009","semestre":"1","preu":"120,7"},{"barri":"3. la Barceloneta","districte":"1","any":"2008","semestre":"2","preu":"120,3"},{"barri":"3. la Barceloneta","districte":"1","any":"2008","semestre":"1","preu":"114.0"},{"barri":"3. la Barceloneta","districte":"1","any":"2007","semestre":"2","preu":"119,2"},{"barri":"3. la Barceloneta","districte":"1","any":"2007","semestre":"1","preu":"119,1"}]
+
+----
+
+La segona crida ens permet accedir a les dades per barris però en un format JSON diferent:
+
+{| class="wikitable"
+!colspan="3"|Request
+|-
+!colspan="3"|GET /api/barri/{cadena_de_cerca}
+|-
+!Param
+!Values
+!Description
+|-
+| cadena_de_cerca
+| string
+| Cadena de caràcters per la que buscar en els noms dels barris.
+|}
+
+Aquesta response retorna les dades en format '''JSON''', però podria tenir altres formats (XML, plain text):
+{| class="wikitable"
+!colspan="3"|Response : JSON
+|-
+!colspan="3"|GET /api/barri/{cadena_de_cerca}
 |-
 !Param
 !Values
@@ -36,7 +84,3 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 | integer
 | ID del tema consultat
 |}
-
-Per exemple, per buscar les dades del barri de la Barceloneta, podriem cercar pel string "barcelon":
- $ curl localhost:8000/api/barri/barcelon
- [{"barri":"3. la Barceloneta","districte":"1","any":"2012","semestre":"1","preu":"118,6"},{"barri":"3. la Barceloneta","districte":"1","any":"2011","semestre":"2","preu":"118,2"},{"barri":"3. la Barceloneta","districte":"1","any":"2011","semestre":"1","preu":"118,5"},{"barri":"3. la Barceloneta","districte":"1","any":"2010","semestre":"2","preu":"119,7"},{"barri":"3. la Barceloneta","districte":"1","any":"2010","semestre":"1","preu":"115,5"},{"barri":"3. la Barceloneta","districte":"1","any":"2009","semestre":"2","preu":"113,9"},{"barri":"3. la Barceloneta","districte":"1","any":"2009","semestre":"1","preu":"120,7"},{"barri":"3. la Barceloneta","districte":"1","any":"2008","semestre":"2","preu":"120,3"},{"barri":"3. la Barceloneta","districte":"1","any":"2008","semestre":"1","preu":"114.0"},{"barri":"3. la Barceloneta","districte":"1","any":"2007","semestre":"2","preu":"119,2"},{"barri":"3. la Barceloneta","districte":"1","any":"2007","semestre":"1","preu":"119,1"}]
