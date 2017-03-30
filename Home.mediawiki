@@ -8,6 +8,11 @@ Crides:
 * /api/barri/<cadena> : cerca de dades del barri per cadena de caràcters
 * /api/idbarri/<id>
 
+Podeu provar aquesta API en producció a
+    http://api.jolgorio.tk
+
+Per exemple:
+    curl http://api.jolgorio.tk/api/barris
 
 {| class="wikitable"
 !colspan="3"|Request
