@@ -2,7 +2,53 @@ Documentació de la API
 
 La API ens permet cercar uns índex dels preus del pisos de Barcelona, éssent 100 l'index del preu mig de tota la ciutat.
 
-La primera crida ens permet accedir a les dades per barris:
+Crides:
+* /api/ping : check del servei
+* /api/barris : llista de barris
+* /api/barri/<cadena> : cerca de dades del barri per cadena de caràcters
+* /api/idbarri/<id>
+
+
+{| class="wikitable"
+!colspan="3"|Request
+|-
+!colspan="3"|GET /api/barris
+|-
+!Param
+!Values
+!Description
+|-
+| 
+| 
+| no hi ha paràmetres
+|}
+
+Aquesta response retorna les dades en format '''JSON''', però podria tenir altres formats (XML, plain text):
+{| class="wikitable"
+!colspan="3"|Response : JSON
+|-
+!colspan="3"|GET /api/barris
+|-
+!Param
+!Values
+!Description
+|-
+|
+| Array JSON [ ]
+| Registres de dades:<br>
+{<br>
+"barri": string,<br>
+"districte": int,<br>
+}
+|}
+
+<br>
+
+----
+
+<br>
+
+Podem fer cerca de barris per cadena (en el nom del barri):
 
 {| class="wikitable"
 !colspan="3"|Request
