@@ -5,8 +5,8 @@ La API ens permet cercar uns índex dels preus del pisos de Barcelona, éssent 1
 Crides:
 * /api/ping : check del servei
 * /api/barris : llista de barris
-* /api/barri/<cadena> : cerca de dades del barri per cadena de caràcters
-* /api/idbarri/<id>
+* /api/barri/{cadena} : cerca de dades del barri per cadena de caràcters
+* /api/idbarri/{id}
 
 == API en producció ==
 Podeu provar aquesta API en producció a
@@ -51,7 +51,7 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 
 <br>
 
-== /api/barri/<cadena> ==
+== /api/barri/{cadena} ==
 
 Podem fer cerca de barris per cadena (en el nom del barri):
 
