@@ -8,12 +8,14 @@ Crides:
 * /api/barri/<cadena> : cerca de dades del barri per cadena de caràcters
 * /api/idbarri/<id>
 
+== API en producció ==
 Podeu provar aquesta API en producció a
     http://api.jolgorio.tk
 
 Per exemple:
     curl http://api.jolgorio.tk/api/barris
 
+== /api/barris ==
 {| class="wikitable"
 !colspan="3"|Request
 |-
@@ -49,9 +51,7 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 
 <br>
 
-----
-
-<br>
+== /api/barri/<cadena> ==
 
 Podem fer cerca de barris per cadena (en el nom del barri):
 
@@ -95,13 +95,11 @@ Per exemple, per buscar les dades del barri de la Barceloneta, podriem cercar pe
  $ curl localhost:8000/api/barri/barcelon
  [{"barri":"3. la Barceloneta","districte":"1","any":"2012","semestre":"1","preu":"118,6"},{"barri":"3. la Barceloneta","districte":"1","any":"2011","semestre":"2","preu":"118,2"},{"barri":"3. la Barceloneta","districte":"1","any":"2011","semestre":"1","preu":"118,5"},{"barri":"3. la Barceloneta","districte":"1","any":"2010","semestre":"2","preu":"119,7"},{"barri":"3. la Barceloneta","districte":"1","any":"2010","semestre":"1","preu":"115,5"},{"barri":"3. la Barceloneta","districte":"1","any":"2009","semestre":"2","preu":"113,9"},{"barri":"3. la Barceloneta","districte":"1","any":"2009","semestre":"1","preu":"120,7"},{"barri":"3. la Barceloneta","districte":"1","any":"2008","semestre":"2","preu":"120,3"},{"barri":"3. la Barceloneta","districte":"1","any":"2008","semestre":"1","preu":"114.0"},{"barri":"3. la Barceloneta","districte":"1","any":"2007","semestre":"2","preu":"119,2"},{"barri":"3. la Barceloneta","districte":"1","any":"2007","semestre":"1","preu":"119,1"}]
 
+<br>
 
+== /api/idbarri/<id> ==
 
-----
-
-
-
-La segona crida ens permet accedir a les dades per barris però en un format JSON diferent:
+Aquesta ens permet accedir a les dades per barris però en un format JSON diferent:
 
 {| class="wikitable"
 !colspan="3"|Request
